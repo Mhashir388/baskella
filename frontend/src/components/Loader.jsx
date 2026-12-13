@@ -1,0 +1,7 @@
+import { h } from "../lib/react.js";
+
+export const RIDER='<svg viewBox="0 0 160 100" width="170" aria-hidden="true"><g class="wh"><circle cx="34" cy="80" r="14" fill="#2a2a2a"/><circle cx="34" cy="80" r="5" fill="#ccc"/><path d="M34 68v24M22 80h24" stroke="#888" stroke-width="2"/></g><g class="wh"><circle cx="126" cy="80" r="14" fill="#2a2a2a"/><circle cx="126" cy="80" r="5" fill="#ccc"/><path d="M126 68v24M114 80h24" stroke="#888" stroke-width="2"/></g><path d="M34 70h58l32-6-6-20" stroke="#a3124f" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M122 44l8-8" stroke="#333" stroke-width="5" stroke-linecap="round"/><rect x="6" y="28" width="40" height="34" rx="3" fill="#f0a6d0"/><path d="M26 28v34M6 45h40" stroke="#fff" stroke-width="4"/><path d="M64 38h22l6 26H70z" fill="#ff9bb3"/><circle cx="78" cy="24" r="10" fill="#f2c9a0"/><path d="M67 24a11 11 0 0 1 22 0z" fill="#8e6fcf"/><path d="M88 42l26 4" stroke="#ff9bb3" stroke-width="7" stroke-linecap="round"/></svg>';
+
+export const Rider=({out})=>h("div",{className:"ov"+(out?" out":""),role:"status","aria-label":"Loading"},h("div",{className:"road"}),h("div",{className:"rider",dangerouslySetInnerHTML:{__html:RIDER}}),h("p",{className:"ldt"},"Delivering something sweet…"));
+
+export const Gift=()=>h("div",{className:"ov sm","aria-hidden":true},h("div",{className:"gb"},h("i",{className:"bx"}),h("i",{className:"lid"}),h("b",{className:"st"},"✨")));

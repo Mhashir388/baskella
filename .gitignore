@@ -1,0 +1,11 @@
+node_modules/
+dist/
+bin/
+obj/
+.vs/
+*.user
+*.db
+.env
+.env.*
+!.env.example
+appsettings.Development.json
