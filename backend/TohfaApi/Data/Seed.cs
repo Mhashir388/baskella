@@ -6,11 +6,21 @@ public static class Seed
 {
     public static void Run(AppDb db)
     {
-        if (db.Products.Any()) return;
+        var demoUsers = db.Users
+            .Where(u => u.Email == "admin@demo.com" || u.Email == "customer@demo.com")
+            .ToList();
 
-        var admin = new User { Name = "Admin", Email = "admin@demo.com", PasswordHash = BCrypt.Net.BCrypt.HashPassword("admin123"), Role = "Admin" };
-        var cust = new User { Name = "Ayesha", Email = "customer@demo.com", PasswordHash = BCrypt.Net.BCrypt.HashPassword("customer123"), Role = "Customer" };
-        db.Users.AddRange(admin, cust);
+        if (demoUsers.Count > 0)
+        {
+            var demoIds = demoUsers.Select(u => u.Id).ToHashSet();
+            foreach (var order in db.Orders.Where(o => o.UserId.HasValue && demoIds.Contains(o.UserId.Value)))
+                order.UserId = null;
+
+            db.Users.RemoveRange(demoUsers);
+            db.SaveChanges();
+        }
+
+        if (db.Products.Any()) return;
 
         db.Products.AddRange(
             new Product { Name = "Blue Snack Bouquet – Best Wishes", Category = "Snack Bouquets", Price = 4000, Cost = 1800, Img = "a",
@@ -39,7 +49,7 @@ public static class Seed
                 CreatedAt = DateTime.UtcNow.Date.AddDays(-ago).AddHours(10),
                 CustomerName = names[i % 7], Phone = $"0300 12345{10 + i}", City = "Karachi", Address = areas[i % 4],
                 Status = ago >= 2 ? "Delivered" : (i % 2 == 1 ? "Shipped" : "Pending"),
-                UserId = i % 7 == 0 ? cust.Id : null
+                UserId = null
             };
             foreach (var (pi, q) in new[] { ((i * 5) % 4, 1 + i % 2), ((i * 7 + 3) % 4, 1) })
             {

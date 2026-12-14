@@ -29,7 +29,7 @@ using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDb>();
     db.Database.Migrate();   // creates tohfa.db on first run
-    Seed.Run(db);                  // demo users, products, sample orders
+    Seed.Run(db);                  // sample catalog and orders; remove legacy demo users
 }
 if (app.Environment.IsDevelopment()) { app.UseSwagger(); app.UseSwaggerUI(); }
 app.UseCors();

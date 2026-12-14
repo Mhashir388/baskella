@@ -29,7 +29,7 @@ tohfa-fullstack/
     ├── Program.cs             setup: DB, JWT, CORS, Swagger
     ├── appsettings.json       DB connection, JWT key, allowed origins
     ├── Models/                Entities.cs (User, Product, Order, OrderLine), Dtos.cs
-    ├── Data/                  AppDb.cs (DbContext), Seed.cs (demo data)
+    ├── Data/                  AppDb.cs (DbContext), Seed.cs (sample catalog data)
     └── Controllers/           Auth, Products, Orders, Reports
 ```
 
@@ -43,7 +43,7 @@ You need: .NET 8 SDK and Node.js 18+.
    dotnet run
    ```
    API: http://localhost:5080  ·  Swagger (test page): http://localhost:5080/swagger
-   The database file `tohfa.db` and demo data are created automatically on first run.
+   The database file `tohfa.db` and sample catalog data are created automatically on the first run.
 
 2. Frontend (terminal 2)
    ```
@@ -53,12 +53,6 @@ You need: .NET 8 SDK and Node.js 18+.
    npm run dev
    ```
    Open http://localhost:5173
-
-## Demo logins
-| Role     | Email              | Password    |
-|----------|--------------------|-------------|
-| Admin    | admin@demo.com     | admin123    |
-| Customer | customer@demo.com  | customer123 |
 
 ## API
 | Method | Endpoint                    | Who            | What |
@@ -74,7 +68,7 @@ You need: .NET 8 SDK and Node.js 18+.
 ## Before going live
 - Change `Jwt:Key` in `appsettings.json` to a long random secret (or use `dotnet user-secrets`).
 - Add your real site address to `Cors:Origins`; set `VITE_API_URL` to the API address in the frontend `.env`.
-- Replace the demo passwords (they are hashed with BCrypt in `Data/Seed.cs`).
+- Create real admin and customer accounts through registration, then change the required admin account role in the database using a controlled admin workflow.
 - SQL Server instead of SQLite: replace the `Microsoft.EntityFrameworkCore.Sqlite` package with `Microsoft.EntityFrameworkCore.SqlServer`, use `UseSqlServer(...)` in `Program.cs` and change the connection string.
 - Change the Instagram/Facebook links (`IG`, `FB`) near the top of `frontend/src/App.jsx`.
 
